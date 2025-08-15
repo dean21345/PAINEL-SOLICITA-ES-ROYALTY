@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Solicitação - Green Company & Mansão Green</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5; /* Fundo cinza claro */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alinhar ao topo para o dashboard */
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1200px; /* Largura máxima para o dashboard */
+            margin: 20px; /* Margem para o container principal */
+            text-align: center;
+        }
+
+        /* Estilos para o cabeçalho */
+        .header {
+            background-color: #228B22; /* Verde escuro */
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .header .logo-container img {
+            max-width: 100px;
+            height: auto;
+            margin: 0 10px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #eee;
+        }
+
+        /* Estilos para a seção de login */
+        .login-section {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-section .logo-container {
+            margin-bottom: 20px;
+        }
+
+        .login-section .logo-container img {
+            max-width: 120px;
+            height: auto;
+            margin: 0 5px;
+        }
+
+        .login-section h1 {
+            color: #228B22;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .login-section p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+            width: 100%;
+            max-width: 300px; /* Largura para formulários de login */
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input[type="email"],
+        .form-group input[type="password"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .btn {
+            background: #32CD32; /* Verde mais claro para botões */
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #228B22;
+        }
+
+        .error-message {
+            color: red;
+            margin-bottom: 15px;
+        }
+
+        /* Estilos para o dashboard */
+        .dashboard-section {
+            display: none; /* Escondido por padrão */
+            flex-direction: column;
+            width: 100%;
+            min-height: 100vh;
+            background: #f0f2f5;
+        }
+
+        .header-dashboard {
+            background: #228B22;
+            color: #fff;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-dashboard .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .header-dashboard .logo-container img {
+            max-width: 80px;
+            margin-right: 10px;
+        }
+
+        .logout-btn {
+            background: none;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .welcome-section {
+            background: #32CD32;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .welcome-section h1 {
+            color: #fff;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .welcome-section p {
+            color: #eee;
+            font-size: 16px;
+        }
+
+        .dashboard-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .tab.active {
+            background: #32CD32;
+            color: #fff;
+        }
+
+        .tab:hover:not(.active) {
+            background: #e0ffe0;
+            color: #228B22;
+        }
+
+        .tab-content {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .user-info-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .user-info-card h3 {
+            color: #228B22;
+            margin-bottom: 15px;
+        }
+
+        .user-info-card .form-group label {
+            font-weight: normal;
+            color: #555;
+        }
+
+        .user-info-card .form-group input {
+            background: #f9f9f9;
+            border: 1px solid #eee;
+        }
+
+        /* Novos estilos para os botões de navegação */
+        .dashboard-nav {
+            display: flex;
+            justify-content: center;
+            background-color: #f0f2f5; /* Cor de fundo para a área dos botões */
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dashboard-nav button {
+            flex: 1;
+            padding: 15px 0;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .dashboard-nav button:nth-child(1) { background-color: #32CD32; color: #fff; } /* Nova Solicitação */
+        .dashboard-nav button:nth-child(2) { background-color: #ADD8E6; color: #333; } /* Minhas Solicitações */
+        .dashboard-nav button:nth-child(3) { background-color: #FFD700; color: #333; } /* Aprovações Pendentes */
+        .dashboard-nav button:nth-child(4) { background-color: #DDA0DD; color: #333; } /* Histórico */
+        .dashboard-nav button:nth-child(5) { background-color: #AFEEEE; color: #333; } /* Notificações */
+
+        .dashboard-nav button.active {
+            border-bottom: 3px solid #228B22; /* Linha verde na ativa */
+        }
+
+        .dashboard-nav button:hover {
+            opacity: 0.9;
+        }
+
+        /* Estilos para os campos de formulário */
+        .form-group input,
+        .form-group select {
+            border: 1px solid #ccc; /* Borda padrão */
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        /* Cores das bordas dos campos conforme a imagem */
+        .form-group.nome-completo input { border-color: #FF69B4; } /* Rosa */
+        .form-group.cargo-funcao select { border-color: #FFA500; } /* Laranja */
+        .form-group.departamento select { border-color: #FF0000; } /* Vermelho */
+        .form-group.email input { border-color: #00FF00; } /* Verde */
+
+        /* Cores das bordas dos campos do receptor */
+        .form-group.receptor-nome input { border-color: #4169E1; } /* Azul Royal */
+        .form-group.receptor-cargo select { border-color: #800080; } /* Roxo */
+        .form-group.receptor-email input { border-color: #00FFFF; } /* Ciano */
+
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <!-- Cabeçalho Global -->
+        <div class="header">
+            <div class="logo-container">
+                <img src="images/GREEN-COMPANY-LOGO.png" alt="Green Company Logo">
+                <img src="images/MANSÃO-LOGO-BLACK-TEXT.png" alt="Mansão Green Logo">
+            </div>
+            <h1>Sistema de Solicitação</h1>
+            <p>Green Company & Mansão Green - Gestão de Aprovações</p>
+        </div>
+
+        <!-- Seção de Login -->
+        <div class="login-section" id="loginSection">
+            <!-- Conteúdo de login existente -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha" required>
+                </div>
+
+                <button type="submit" class="btn">Entrar</button>
+                <a href="#" class="forgot-password" style="display: block; margin-top: 15px; color: #666; text-decoration: none;">Esqueceu sua senha?</a>
+            </form>
+        </div>
+
+        <!-- Seção do Dashboard -->
+        <div class="dashboard-section" id="dashboardSection">
+            <div class="header-dashboard">
+                <div class="logo-container">
+                    <img src="images/GREEN-COMPANY-LOGO.png" alt="Green Company Logo">
+                    <img src="images/MANSÃO-LOGO-BLACK-TEXT.png" alt="Mansão Green Logo">
+                </div>
+                <button class="logout-btn" onclick="logout()">Sair</button>
+            </div>
+
+            <div class="welcome-section">
+                <h1 id="welcomeMessage">Bem-vindo, [Nome do Usuário]</h1>
+                <p>Green Company & Mansão Green - Gestão de Aprovações</p>
+            </div>
+
+            <!-- Nova barra de navegação do dashboard -->
+            <div class="dashboard-nav">
+                <button class="tab" onclick="showTab(\'nova-solicitacao\')">Nova Solicitação</button>
+                <button class="tab" onclick="showTab(\'minhas-solicitacoes\')">Minhas Solicitações</button>
+                <button class="tab" onclick="showTab(\'aprovacoes-pendentes\')">Aprovações Pendentes</button>
+                <button class="tab" onclick="showTab(\'historico\')">Histórico</button>
+                <button class="tab" onclick="showTab(\'notificacoes\')">Notificações</button>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Informações do Solicitante - Mantido para preenchimento automático -->
+                <div id="informacoes-solicitante" class="tab-content active">
+                    <div class="user-info-card">
+                        <h3>Informações do Solicitante</h3>
+                        <div class="form-group nome-completo">
+                            <label for="nomeCompleto">Nome Completo:</label>
+                            <input type="text" id="nomeCompleto" value="" readonly>
+                        </div>
+                        <div class="form-group cargo-funcao">
+                            <label for="cargoFuncao">Cargo/Função:</label>
+                            <input type="text" id="cargoFuncao" value="" readonly>
+                        </div>
+                        <div class="form-group departamento">
+                            <label for="departamento">Departamento:</label>
+                            <input type="text" id="departamento" value="" readonly>
+                        </div>
+                        <div class="form-group email">
+                            <label for="emailSolicitante">E-mail:</label>
+                            <input type="email" id="emailSolicitante" value="" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Nova Solicitação -->
+                <div id="nova-solicitacao" class="tab-content">
+                    <h3>Nova Solicitação</h3>
+                    <form id="novaSolicitacaoForm">
+                        <div class="form-group">
+                            <label for="tipo">Tipo de Solicitação:</label>
+                            <select id="tipo" name="tipo" required>
+                                <option value="">Selecione o tipo</option>
+                                <option value="compra">Compra de Material</option>
+                                <option value="servico">Contratação de Serviço</option>
+                                <option value="viagem">Viagem de Negócios</option>
+                                <option value="investimento">Investimento</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descricao">Descrição:</label>
+                            <textarea id="descricao" name="descricao" rows="4" required placeholder="Descreva detalhadamente sua solicitação..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="valor">Valor (opcional):</label>
+                            <input type="number" id="valor" name="valor" step="0.01" placeholder="0.00">
+                        </div>
+
+                        <button type="submit" class="btn">Enviar Solicitação</button>
+                    </form>
+
+                    <!-- Informações do Receptor - Adicionado conforme a imagem -->
+                    <div class="user-info-card" style="margin-top: 20px;">
+                        <h3>Informações do Receptor</h3>
+                        <div class="form-group receptor-nome">
+                            <label for="receptorNome">Nome Completo:</label>
+                            <input type="text" id="receptorNome" value="">
+                        </div>
+                        <div class="form-group receptor-cargo">
+                            <label for="receptorCargo">Cargo/Função:</label>
+                            <select id="receptorCargo">
+                                <option value="">Selecione o cargo</option>
+                                <option value="Gerente">Gerente</option>
+                                <option value="Supervisor">Supervisor</option>
+                                <option value="Gestor de Tráfego">Gestor de Tráfego</option>
+                                <option value="Analista Financeiro">Analista Financeiro</option>
+                                <option value="Coordenador">Coordenador</option>
+                            </select>
+                        </div>
+                        <div class="form-group receptor-email">
+                            <label for="receptorEmail">E-mail:</label>
+                            <input type="email" id="receptorEmail" value="">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Minhas Solicitações -->
+                <div id="minhas-solicitacoes" class="tab-content">
+                    <h3>Minhas Solicitações</h3>
+                    <div id="listaMinhasSolicitacoes">
+                        <p>Carregando solicitações...</p>
+                    </div>
+                </div>
+
+                <!-- Tab Aprovações Pendentes - Nova tab -->
+                <div id="aprovacoes-pendentes" class="tab-content">
+                    <h3>Aprovações Pendentes</h3>
+                    <div id="listaAprovacoesPendentes">
+                        <p>Carregando aprovações pendentes...</p>
+                    </div>
+                </div>
+
+                <!-- Tab Histórico -->
+                <div id="historico" class="tab-content">
+                    <h3>Histórico de Solicitações</h3>
+                    <div id="listaHistorico">
+                        <p>Carregando histórico...</p>
+                    </div>
+                </div>
+
+                <!-- Tab Notificações -->
+                <div id="notificacoes" class="tab-content">
+                    <h3>Notificações</h3>
+                    <div id="listaNotificacoes">
+                        <p>Carregando notificações...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+
+        document.addEventListener(\'DOMContentLoaded\', function() {
+            checkAuth();
+        });
+
+        async function apiRequest(endpoint, options = {}) {
+            const API_BASE_URL = \'https://mzhyi8cdlp1z.manus.space\'; // URL do backend implantado
+            try {
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    ...options,
+                    headers: {
+                        \'Content-Type\': \'application/json\',
+                        ...options.headers
+                    }
+                });
+                return response;
+            } catch (error) {
+                console.error("Erro na requisição da API:", error);
+                showError("Erro ao conectar com o servidor");
+                throw error; // Re-throw para que o chamador possa lidar com o erro
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById("loginSection").style.display = "none";
+            document.getElementById("mainContainer").style.maxWidth = "none"; // Remover limite de largura para o dashboard
+            document.getElementById("mainContainer").style.padding = "0"; // Remover padding para o dashboard
+            document.getElementById("dashboardSection").style.display = "flex";
+            
+            updateUserInfo();
+            
+            document.getElementById("welcomeMessage").textContent = `Bem-vindo, ${currentUser.nome}`;
+
+            // Preencher informações do solicitante no card
+            document.getElementById("nomeCompleto").value = currentUser.nome;
+            document.getElementById("cargoFuncao").value = currentUser.funcao;
+            document.getElementById("departamento").value = currentUser.departamento || "Não informado";
+            document.getElementById("emailSolicitante").value = currentUser.email;
+
+            initializeDashboardTabs();
+        }
+
+        function updateUserInfo() {
+            // Esta função agora é usada para preencher o card de informações do solicitante
+        }
+
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll(".tab-content");
+            tabs.forEach(tab => tab.classList.remove("active"));
+            
+            const tabButtons = document.querySelectorAll(".dashboard-nav button"); // Selecionar os botões da nova navegação
+            tabButtons.forEach(button => button.classList.remove("active"));
+            
+            document.getElementById(tabName).classList.add("active");
+            // Encontrar o botão correspondente e adicionar a classe 'active'
+            document.querySelector(`.dashboard-nav button[onclick="showTab(\'${tabName}\')"]`).classList.add("active");
+
+            // Carregar dados específicos da tab, se necessário
+            if (tabName === \'minhas-solicitacoes\') {
+                loadSolicitacoes();
+            } else if (tabName === \'historico\') {
+                loadHistorico();
+            } else if (tabName === \'notificacoes\') {
+                loadNotificacoes();
+            } else if (tabName === \'aprovacoes-pendentes\') {
+                // Adicionar função para carregar aprovações pendentes
+                loadAprovacoesPendentes();
+            }
+        }
+
+        function initializeDashboardTabs() {
+            showTab("nova-solicitacao"); // Exibir a tab de nova solicitação por padrão, conforme a imagem
+        }
+
+        async function checkAuth() {
+            try {
+                const response = await apiRequest("/api/check_auth");
+                if (response.ok) {
+                    const user = await response.json();
+                    currentUser = user;
+                    showDashboard();
+                } else {
+                    // Não logado, manter na tela de login
+                }
+            } catch (error) {
+                console.error("Erro ao verificar autenticação:", error);
+                // Em caso de erro, manter na tela de login
+            }
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const email = document.getElementById("email").value;
+            const senha = document.getElementById("senha").value;
+            
+            try {
+                const response = await apiRequest("/api/login", {
+                    method: "POST",
+                    body: JSON.stringify({ email, senha })
+                });
+                
+                if (response.ok) {
+                    const user = await response.json();
+                    currentUser = user;
+                    showDashboard();
+                } else {
+                    const errorData = await response.json();
+                    showError(errorData.message || "Credenciais inválidas");
+                }
+            } catch (error) {
+                showError("Erro ao tentar fazer login");
+            }
+        });
+
+        function logout() {
+            // Implementar logout
+            currentUser = null;
+            document.getElementById("loginSection").style.display = "flex";
+            document.getElementById("dashboardSection").style.display = "none";
+            document.getElementById("mainContainer").style.maxWidth = "400px"; // Restaurar largura para o login
+            document.getElementById("mainContainer").style.padding = "30px"; // Restaurar padding para o login
+            document.getElementById("loginForm").reset();
+            showError(""); // Limpar mensagens de erro
+        }
+
+        function showError(message) {
+            const errorMessageDiv = document.getElementById("errorMessage");
+            errorMessageDiv.textContent = message;
+            errorMessageDiv.style.display = message ? "block" : "none";
+        }
+
+        // Funções para carregar dados das tabs (ainda não implementadas)
+        async function loadSolicitacoes() {
+            // Lógica para carregar minhas solicitações
+            document.getElementById("listaMinhasSolicitacoes").innerHTML = "<p>Nenhuma solicitação encontrada.</p>";
+        }
+
+        async function loadHistorico() {
+            // Lógica para carregar histórico
+            document.getElementById("listaHistorico").innerHTML = "<p>Nenhum histórico encontrado.</p>";
+        }
+
+        async function loadNotificacoes() {
+            // Lógica para carregar notificações
+            document.getElementById("listaNotificacoes").innerHTML = "<p>Nenhuma notificação encontrada.</p>";
+        }
+
+        async function loadAprovacoesPendentes() {
+            // Lógica para carregar aprovações pendentes
+            document.getElementById("listaAprovacoesPendentes").innerHTML = "<p>Nenhuma aprovação pendente.</p>";
+        }
+
+        // Lógica para a nova solicitação (exemplo)
+        document.getElementById("novaSolicitacaoForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const tipo = document.getElementById("tipo").value;
+            const descricao = document.getElementById("descricao").value;
+            const valor = document.getElementById("valor").value;
+
+            // Exemplo de como enviar para o backend (ajustar endpoint e payload)
+            try {
+                const response = await apiRequest("/api/solicitacoes", {
+                    method: "POST",
+                    headers: { \'Authorization\': `Bearer ${localStorage.getItem(\'access_token\')}` },
+                    body: JSON.stringify({ tipo, descricao, valor: parseFloat(valor) || 0 })
+                });
+
+                if (response.ok) {
+                    alert("Solicitação enviada com sucesso!");
+                    document.getElementById("novaSolicitacaoForm").reset();
+                } else {
+                    const errorData = await response.json();
+                    alert(`Erro ao enviar solicitação: ${errorData.message}`);
+                }
+            } catch (error) {
+                alert("Erro ao enviar solicitação.");
+            }
+        });
+
+    </script>
+</body>
+</html>
+
+
